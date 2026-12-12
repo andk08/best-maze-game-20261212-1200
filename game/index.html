@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — a maze of light and stone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header id="hud">
+    <div class="brand">🏮 LANTERN DEEP</div>
+    <div class="stat">Level <b id="hLevel">1</b></div>
+    <div class="stat">⏱ <b id="hTime">0:00.0</b></div>
+    <div class="stat">👣 Steps <b id="hSteps">0</b></div>
+    <div class="stat">💎 Gems <b id="hGems">0/3</b></div>
+    <div class="stat">🗝 <b id="hKey">find the key</b></div>
+    <div class="stat">Score <b id="hScore">0</b></div>
+    <button id="btnSound" title="Sound on/off">🔊</button>
+    <button id="btnRestart" title="Restart level (R)">↻ Restart</button>
+  </header>
+  <main id="stage">
+    <canvas id="game" width="920" height="620"></canvas>
+    <aside id="side">
+      <div class="panel">
+        <h2>🗺 Map of the Deep</h2>
+        <canvas id="minimap" width="240" height="240"></canvas>
+        <p class="hint">The map fills in as your lantern explores. <span class="gold">Gold</span> is the exit portal.</p>
+      </div>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul>
+          <li><b>WASD / arrows</b> — walk the corridors</li>
+          <li><b>Click</b> a corridor — lantern-path walks you there</li>
+          <li>Collect <b>3 gems 💎</b> and the <b>brass key 🗝</b>, then reach the <span class="gold">exit portal</span></li>
+          <li>Avoid the <b>stone sentries</b> — a touch costs 10 seconds</li>
+          <li><b>Shift</b> sprint · <b>R</b> restart · <b>P</b> pause</li>
+        </ul>
+        <label>Difficulty
+          <select id="selDiff">
+            <option value="0">Ember (gentle)</option>
+            <option value="1" selected>Flame (classic)</option>
+            <option value="2">Inferno (sentries + fog)</option>
+          </select>
+        </label>
+        <button id="btnStart" class="big">▶ Start delving</button>
+      </div>
+    </aside>
+    <div id="overlay">
+      <div id="card">
+        <h1>🏮 Lantern Deep</h1>
+        <p>Deep below the hill, a maze of wet stone guards three gems and a brass key.
+           Your lantern is the only light. The map remembers where you have been —
+           the sentries remember too.</p>
+        <p class="keys">WASD / arrows to walk · click to pathfind · Shift to sprint</p>
+        <button id="btnPlay" class="big">▶ Enter the maze</button>
+      </div>
+    </div>
+  </main>
+  <footer>Every level is a fresh procedurally-carved maze — bigger, darker, faster sentries. Beat the clock, keep your steps lean.</footer>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
